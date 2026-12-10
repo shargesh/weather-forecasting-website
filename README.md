@@ -1,46 +1,41 @@
+# 🌦️ SkyWatch India
 
-# SkyWatch India 🌦️
+SkyWatch India is a full-stack weather forecasting web application developed to provide real-time weather information and help users stay informed about potentially hazardous weather conditions.
 
-A weather forecasting web application designed to help users check current weather conditions and stay aware of potentially hazardous weather.
+## 🛠️ Tech Stack
 
-## Features
-
-- Search weather by city.
-- View current temperature and feels-like temperature.
-- Check humidity, wind speed, and weather conditions.
-- Display weather alerts for high temperatures, heavy rain, and thunderstorms.
-- Save frequently searched cities using MySQL (planned integration).
-- Browser notifications for weather alerts (planned integration).
-
-## Technology Stack
-
-### Frontend
-- React
+**Frontend**
+- React.js
 - Vite
-- HTML
-- CSS
+- HTML5
+- CSS3
 - JavaScript
 
-### Backend
+**Backend**
 - Node.js
 - Express.js
 - Axios
 - CORS
 - dotenv
 
-### Database
+**Database**
 - MySQL
 - mysql2
 
-### Weather Data
+**Weather API**
 - OpenWeather API
 
-## Project Structure
+## ✨ Features
+
+- Search weather information by city.
+- View current temperature and feels-like temperature.
+- Check humidity and wind speed.
+- Display weather alerts for high temperatures, heavy rain, and thunderstorms.
+
+## 📂 Project Structure
 
 ```text
 weather_project/
-├── .gitignore
-├── README.md
 ├── client/
 │   └── src/
 │       ├── App.jsx
@@ -57,103 +52,89 @@ weather_project/
 │   │   ├── alertService.js
 │   │   ├── notificationService.js
 │   │   └── scheduler.js
-│   ├── .env
-│   ├── package.json
 │   └── server.js
-└── database/
-    └── schema.sql
+├── database/
+│   └── schema.sql
+├── .gitignore
+└── README.md
 ```
 
-## Prerequisites
+## 🚀 Installation and Setup
 
-Install the following before running the project:
-
+### Prerequisites
 - Node.js and npm
 - MySQL Server
-- MySQL Workbench (optional)
-- An OpenWeather API key
+- OpenWeather API key
 
-## Setup Instructions
-
-### 1. Configure the backend
-
-Open a terminal in the `server` directory:
+### 1. Clone Repository
 
 ```bash
+git clone https://github.com/shargesh/weather-forecasting-website.git
+cd weather-forecasting-website
+```
+
+### 2. Backend Setup
+
+```bash
+cd server
 npm install
 ```
 
-Create a `server/.env` file with your own credentials:
+Create a `.env` file inside the server folder:
 
 ```env
 PORT=5000
-OPENWEATHER_API_KEY=your_openweather_api_key
+OPENWEATHER_API_KEY=your_api_key
 DB_HOST=localhost
 DB_USER=root
-DB_PASSWORD=your_mysql_password
+DB_PASSWORD=your_password
 DB_NAME=india_weather
 ```
 
-Do not commit your `.env` file or expose your API key.
+### 3. Database Setup
 
-### 2. Configure the database
+Execute the SQL commands available in `database/schema.sql` using MySQL Workbench.
 
-Run the SQL statements in `database/schema.sql` using MySQL Workbench or the MySQL command-line client.
-
-### 3. Start the backend
-
-From the `server` directory:
+### 4. Run Backend
 
 ```bash
 npm run dev
 ```
 
-The backend should run at:
+Backend runs at `http://localhost:5000`.
 
-http://localhost:5000
+### 5. Frontend Setup
 
-Health check:
-
-http://localhost:5000/api/health
-
-### 4. Start the frontend
-
-Open a second terminal in the `client` directory:
+Open another terminal:
 
 ```bash
+cd client
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually:
+Open the local URL provided by Vite.
 
-http://localhost:5173
+## 📌 Development Status
 
-## Environment Variables
+- React frontend dashboard created.
+- Express backend and health endpoint created.
+- Weather API route created.
+- MySQL connection configuration created; testing pending.
+- Weather alert and notification services initially developed; integration and testing pending.
 
-Keep API keys and database credentials in `server/.env`. Never place private API keys in frontend environment variables or commit them to a public repository.
+## 🔮 Future Enhancements
 
-## Current Development Status
-
-- React dashboard: created.
-- Express backend and health endpoint: created.
-- Weather API route: created; API key activation/configuration must be verified.
-- MySQL connection: configuration created; database connection must be tested.
-- Weather alerts, scheduler, and browser notifications: initial service code created; integration and testing remain.
-
-## Future Improvements
-
-- Five-day weather forecast.
+- Five-day weather forecasting.
 - Browser geolocation.
 - Saved city management.
-- Scheduled weather checks.
-- Better weather alert handling.
-- Mobile-responsive dashboard enhancements.
+- Scheduled weather updates.
+- Browser notifications.
 
-## Disclaimer
+## 👨‍💻 Developer
 
-App-generated threshold alerts are informational and are not a substitute for official weather warnings from the India Meteorological Department (IMD).
+**Shargesh**
 
-## License
+GitHub: [https://github.com/shargesh](https://github.com/shargesh)
 
-This project is intended for educational and learning purposes.
+**Project Repository:** [SkyWatch India](https://github.com/shargesh/weather-forecasting-website)
