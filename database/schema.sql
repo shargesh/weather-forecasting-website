@@ -1,0 +1,28 @@
+
+CREATE DATABASE IF NOT EXISTS india_weather;
+
+USE india_weather;
+
+CREATE TABLE IF NOT EXISTS saved_cities (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    city_name VARCHAR(100) NOT NULL,
+    country_code VARCHAR(10) DEFAULT 'IN',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS alert_settings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    city_name VARCHAR(100) NOT NULL,
+    max_temperature DECIMAL(5,2) DEFAULT 40.00,
+    heavy_rain_threshold DECIMAL(6,2) DEFAULT 7.50,
+    enabled BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS alert_history (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    city_name VARCHAR(100) NOT NULL,
+    alert_type VARCHAR(50) NOT NULL,
+    message VARCHAR(255) NOT NULL,
+    recorded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
